@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Munawara | Holiday & WFH Portal</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -26,26 +28,28 @@
   <div id="student" class="view active">
     <div class="card no-print">
       <h2>Submit Holiday Worksheet / Work From Home</h2>
-      <p class="sub">Upload your completed work. Once your teacher approves it, your certificate unlocks below.</p>
+      <p class="sub">Select your class and pick each assigned work to upload. Your Master Certificate unlocks once all assignments for your class are uploaded and approved.</p>
       <form id="sForm">
         <div class="grid">
           <div class="fg"><label>Student Full Name *</label><input type="text" id="sName" required /></div>
           <div class="fg"><label>Roll / Admission No *</label><input type="text" id="sRoll" required /></div>
         </div>
         <div class="grid">
-          <div class="fg"><label>Class & Section *</label><input type="text" id="sClass" placeholder="e.g., Grade 8 - A" required /></div>
           <div class="fg">
-            <label>Work Category *</label>
-            <select id="sType">
-              <option>Holiday Worksheet</option>
-              <option>Work From Home Assignment</option>
-              <option>Holiday Project</option>
+            <label>Class & Section *</label>
+            <select id="sClass" required>
+              <option value="">-- Select Class --</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Select Assignment *</label>
+            <select id="sAssign" required>
+              <option value="">-- Select Class First --</option>
             </select>
           </div>
         </div>
-        <div class="fg"><label>Subject / Topic *</label><input type="text" id="sSub" required /></div>
         <div class="fg">
-          <label>Upload File (PDF, Image, Word) *</label>
+          <label>Upload File (PDF, Image, Word — max 5 MB) *</label>
           <label class="drop" for="sFile">
             <span>Click to select your completed worksheet</span>
             <input type="file" id="sFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required />
@@ -56,17 +60,25 @@
       </form>
     </div>
 
+    <!-- STUDENT PROGRESS & CERTIFICATE UNLOCK -->
     <div class="card no-print">
-      <h2>My Submissions & Certificates</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Student</th><th>Class</th><th>Submission</th><th>Status</th><th>Certificate</th></tr></thead>
-          <tbody id="sList"></tbody>
-        </table>
+      <h2>My Progress & Certificate Unlock</h2>
+      <p class="sub">Enter your Class & Roll No to see every assignment required and unlock your Master Certificate.</p>
+      <div class="grid">
+        <div class="fg">
+          <label>Class & Section</label>
+          <select id="pClass"><option value="">-- Select Class --</option></select>
+        </div>
+        <div class="fg">
+          <label>Roll / Admission No</label>
+          <input type="text" id="pRoll" placeholder="Enter your Roll No" />
+        </div>
       </div>
+      <button type="button" class="btn btn-sec" onclick="checkProgress()">Check My Progress</button>
+      <div id="certStatusBox" style="margin-top:1.25rem;"></div>
     </div>
 
-    <!-- CERTIFICATE PREVIEW -->
+    <!-- MASTER CERTIFICATE PREVIEW -->
     <div id="cert-box">
       <div class="cert">
         <img id="cLogo" class="cert-logo" alt="School Logo" />
@@ -79,8 +91,8 @@
           This is to proudly certify that<br>
           <span class="baskerville cert-student" id="cName">Student Name</span><br>
           (Roll No: <strong id="cRoll"></strong>) of <strong id="cClass"></strong><br>
-          has successfully completed and submitted their<br>
-          <strong class="olive" id="cType"></strong> in <strong class="olive" id="cSub"></strong>.
+          has successfully completed and received approval for all assigned works:<br>
+          <strong class="olive" id="cSub"></strong>.
         </p>
         <div class="cert-foot">
           <div class="sig"><strong id="cDate"></strong><div class="sig-line">Date of Issue</div></div>
@@ -98,7 +110,7 @@
     </div>
   </div>
 
-  <!-- TEACHER LOGIN GATE (Shown when not signed in) -->
+  <!-- TEACHER LOGIN GATE -->
   <div id="auth-gate" class="view no-print">
     <div class="card auth-card">
       <h2>Staff Authentication Required</h2>
@@ -116,15 +128,58 @@
 
   <!-- TEACHER DASHBOARD -->
   <div id="teacher" class="view no-print">
+    <!-- Assign New Work Card -->
     <div class="card">
       <div class="dash-head">
         <div>
-          <h2>Teacher Review Dashboard</h2>
+          <h2>Assign New Work</h2>
           <p class="sub no-margin">Signed in as: <strong id="loggedUser" class="olive"></strong></p>
         </div>
         <div class="dash-actions">
           <button class="btn btn-sec btn-sm" onclick="logoutStaff()">Sign Out</button>
-          <button class="btn btn-del btn-sm" onclick="clearAll()">Reset All</button>
+        </div>
+      </div>
+      <form id="aForm">
+        <div class="grid">
+          <div class="fg"><label>Class & Section *</label><input type="text" id="aClass" placeholder="e.g., Grade 8 - A" required /></div>
+          <div class="fg"><label>Subject *</label><input type="text" id="aSub" placeholder="e.g., Science" required /></div>
+        </div>
+        <div class="grid">
+          <div class="fg"><label>Work Title *</label><input type="text" id="aTitle" placeholder="e.g., Light & Shadow Worksheet" required /></div>
+          <div class="fg">
+            <label>Category *</label>
+            <select id="aType">
+              <option>Holiday Worksheet</option>
+              <option>Work From Home Assignment</option>
+              <option>Holiday Project</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="fg"><label>Due Date *</label><input type="date" id="aDue" required /></div>
+          <div class="fg"><label>Total Students in Class</label><input type="number" id="aTotal" placeholder="e.g., 32" min="1" /></div>
+        </div>
+        <button type="submit" class="btn">Post Assignment</button>
+      </form>
+    </div>
+
+    <!-- Active Assignments Tracker -->
+    <div class="card">
+      <h2>Assigned Works & Submission Count</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Class</th><th>Subject / Title</th><th>Given By</th><th>Progress</th><th>Action</th></tr></thead>
+          <tbody id="aList"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Submissions Review Card -->
+    <div class="card">
+      <div class="dash-head">
+        <div><h2>Student Submissions Review</h2></div>
+        <div class="dash-actions">
+          <button class="btn btn-del btn-sm" onclick="clearAll()">Reset All Submissions</button>
         </div>
       </div>
       <div class="table-wrap">
@@ -165,4 +220,3 @@
 <script src="app.js"></script>
 </body>
 </html>
-
