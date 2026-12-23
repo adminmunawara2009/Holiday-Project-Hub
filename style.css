@@ -164,3 +164,16 @@ th, td { text-align: left; padding: 0.8rem 0.75rem; border-bottom: 1px solid var
   .wrap { margin: 0; max-width: 100%; padding: 0; }
   #cert-box { display: block !important; box-shadow: none; }
 }
+
+input[type="date"], input[type="number"] {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text-main);
+}
+
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}
