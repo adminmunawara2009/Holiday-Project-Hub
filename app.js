@@ -1,4 +1,4 @@
-const SCRIPT_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxSwz_L-Bl0ogNsKfWrCqwD5wExFv2X6XvLQ7g8wOIpDqYr0_oiN_Gd1BBY72a9z7xdbQ/exec';
 const ALLOWED_DOMAIN = '@munawaraschool.com';
 let pendingTab = 'teacher';
 
