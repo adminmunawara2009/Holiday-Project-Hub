@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Munawara | Holiday & WFH Portal</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="no-print">
+  <div>
+    <div class="baskerville nav-title" id="navTitle">The Munawara</div>
+    <div class="arial-round nav-sub" id="navSub">Senior Secondary CBSE School | Pudukkottai</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-btn active" onclick="tab('student', this)">Student Portal</button>
+    <button class="nav-btn" onclick="tab('teacher', this)">Teacher Dashboard</button>
+    <button class="nav-btn" onclick="tab('brand', this)">School Branding</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <!-- STUDENT PORTAL -->
+  <div id="student" class="view active">
+    <div class="card no-print">
+      <h2>Submit Holiday Worksheet / Work From Home</h2>
+      <p class="sub">Upload your completed work. Once your teacher approves it, your certificate unlocks below.</p>
+      <form id="sForm">
+        <div class="grid">
+          <div class="fg"><label>Student Full Name *</label><input type="text" id="sName" required /></div>
+          <div class="fg"><label>Roll / Admission No *</label><input type="text" id="sRoll" required /></div>
+        </div>
+        <div class="grid">
+          <div class="fg"><label>Class & Section *</label><input type="text" id="sClass" placeholder="e.g., Grade 8 - A" required /></div>
+          <div class="fg">
+            <label>Work Category *</label>
+            <select id="sType">
+              <option>Holiday Worksheet</option>
+              <option>Work From Home Assignment</option>
+              <option>Holiday Project</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg"><label>Subject / Topic *</label><input type="text" id="sSub" required /></div>
+        <div class="fg">
+          <label>Upload File (PDF, Image, Word) *</label>
+          <label class="drop" for="sFile">
+            <span>Click to select your completed worksheet</span>
+            <input type="file" id="sFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required />
+            <div id="fLabel" class="file-status">No file selected</div>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-full">Submit Work for Review</button>
+      </form>
+    </div>
+
+    <div class="card no-print">
+      <h2>My Submissions & Certificates</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Student</th><th>Class</th><th>Submission</th><th>Status</th><th>Certificate</th></tr></thead>
+          <tbody id="sList"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CERTIFICATE PREVIEW -->
+    <div id="cert-box">
+      <div class="cert">
+        <img id="cLogo" class="cert-logo" alt="School Logo" />
+        <div class="baskerville cert-sname" id="cSName">The Munawara</div>
+        <div class="arial-round cert-ssub" id="cSSub">Senior Secondary CBSE School | Pudukkottai</div>
+        <div class="divider"></div>
+        <div class="baskerville cert-title">Certificate of Completion</div>
+        <div class="cert-motto">Enlightened To Enlighten</div>
+        <p class="cert-text">
+          This is to proudly certify that<br>
+          <span class="baskerville cert-student" id="cName">Student Name</span><br>
+          (Roll No: <strong id="cRoll"></strong>) of <strong id="cClass"></strong><br>
+          has successfully completed and submitted their<br>
+          <strong class="olive" id="cType"></strong> in <strong class="olive" id="cSub"></strong>.
+        </p>
+        <div class="cert-foot">
+          <div class="sig"><strong id="cDate"></strong><div class="sig-line">Date of Issue</div></div>
+          <div class="sig">
+            <img id="cSigImg" class="sig-img" alt="Signature" />
+            <div id="cSigTxt" class="sig-script">Verified</div>
+            <div class="sig-line" id="cPTitle">Principal</div>
+          </div>
+        </div>
+      </div>
+      <div class="no-print cert-actions">
+        <button class="btn" onclick="window.print()">Print / Save Certificate as PDF</button>
+        <button class="btn btn-sec" onclick="document.getElementById('cert-box').style.display='none'">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEACHER LOGIN GATE (Shown when not signed in) -->
+  <div id="auth-gate" class="view no-print">
+    <div class="card auth-card">
+      <h2>Staff Authentication Required</h2>
+      <p class="sub">Sign in with your official <strong>@munawaraschool.com</strong> organization email to access the Teacher Dashboard and Branding settings.</p>
+      <form id="loginForm">
+        <div class="fg">
+          <label>Official School Email *</label>
+          <input type="email" id="staffEmail" placeholder="name@munawaraschool.com" required />
+        </div>
+        <div id="authError" class="auth-error"></div>
+        <button type="submit" class="btn btn-full">Verify & Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TEACHER DASHBOARD -->
+  <div id="teacher" class="view no-print">
+    <div class="card">
+      <div class="dash-head">
+        <div>
+          <h2>Teacher Review Dashboard</h2>
+          <p class="sub no-margin">Signed in as: <strong id="loggedUser" class="olive"></strong></p>
+        </div>
+        <div class="dash-actions">
+          <button class="btn btn-sec btn-sm" onclick="logoutStaff()">Sign Out</button>
+          <button class="btn btn-del btn-sm" onclick="clearAll()">Reset All</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Student</th><th>Class</th><th>Work</th><th>File</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="tList"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCHOOL BRANDING -->
+  <div id="brand" class="view no-print">
+    <div class="card">
+      <div class="dash-head">
+        <div>
+          <h2>School Branding Setup</h2>
+          <p class="sub no-margin">Upload The Munawara crest logo and Principal signature.</p>
+        </div>
+        <button class="btn btn-sec btn-sm" onclick="logoutStaff()">Sign Out</button>
+      </div>
+      <form id="bForm">
+        <div class="grid">
+          <div class="fg"><label>School Name</label><input type="text" id="bName" /></div>
+          <div class="fg"><label>Subtitle / Location</label><input type="text" id="bSub" /></div>
+        </div>
+        <div class="fg"><label>Signatory Title</label><input type="text" id="bTitle" /></div>
+        <div class="grid">
+          <div class="fg"><label>School Crest Logo (PNG/JPG)</label><input type="file" id="bLogo" accept="image/*" /></div>
+          <div class="fg"><label>Principal Signature (PNG/JPG)</label><input type="file" id="bSig" accept="image/*" /></div>
+        </div>
+        <button type="submit" class="btn">Save Branding</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
+
