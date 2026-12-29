@@ -34,7 +34,7 @@ nav {
 
 .nav-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
 .nav-sub { font-size: 0.78rem; color: #94a3b8; }
-.nav-tabs { display: flex; gap: 0.5rem; }
+.nav-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
 .nav-btn {
   background: rgba(255, 255, 255, 0.08);
@@ -69,7 +69,7 @@ h2 { color: var(--p); margin-bottom: 0.3rem; letter-spacing: -0.01em; }
 
 .fg { margin-bottom: 1rem; }
 label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.88rem; color: #334155; }
-input[type="text"], input[type="email"], select {
+input[type="text"], input[type="email"], input[type="date"], input[type="number"], input[type="file"], select {
   width: 100%;
   padding: 0.65rem 0.75rem;
   border: 1px solid #cbd5e1;
@@ -78,7 +78,7 @@ input[type="text"], input[type="email"], select {
   color: var(--text-main);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-input[type="text"]:focus, input[type="email"]:focus, select:focus {
+input[type="text"]:focus, input[type="email"]:focus, input[type="date"]:focus, input[type="number"]:focus, input[type="file"]:focus, select:focus {
   outline: none;
   border-color: var(--a);
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
@@ -93,9 +93,10 @@ input[type="text"]:focus, input[type="email"]:focus, select:focus {
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
-.drop:hover { border-color: var(--a); background: #f0fdf4; }
+.drop:hover, .drop.dragover { border-color: var(--a); background: #f0fdf4; }
 .drop input { display: none; }
 .file-status { margin-top: 0.4rem; font-weight: 600; color: var(--ok); }
+.file-status.err { color: var(--del); }
 
 .btn {
   padding: 0.7rem 1.25rem;
@@ -125,7 +126,7 @@ table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 th { color: var(--text-muted); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.04em; background: #f8fafc; }
 th, td { text-align: left; padding: 0.8rem 0.75rem; border-bottom: 1px solid var(--border); }
 
-.badge { padding: 0.25rem 0.65rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; }
+.badge { padding: 0.25rem 0.65rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; background: #e2e8f0; color: #334155; }
 .pend { background: #fef3c7; color: #92400e; }
 .appr { background: #d1fae5; color: #065f46; }
 
@@ -158,22 +159,18 @@ th, td { text-align: left; padding: 0.8rem 0.75rem; border-bottom: 1px solid var
 .sig-line { border-top: 1px solid #475569; padding-top: 0.3rem; font-size: 0.85rem; color: #475569; }
 .cert-actions { display: flex; gap: 1rem; justify-content: center; }
 
-@media print {
-  body { background: #fff; padding: 0; }
-  nav, .no-print { display: none !important; }
-  .wrap { margin: 0; max-width: 100%; padding: 0; }
-  #cert-box { display: block !important; box-shadow: none; }
+@media (max-width: 640px) {
+  .cert { padding: 1.5rem 1rem; border-width: 10px; outline-offset: -16px; }
+  .cert-foot { flex-direction: column; align-items: center; gap: 1.5rem; padding: 0; }
+  .sig { width: 100%; max-width: 220px; }
 }
 
-input[type="date"], input[type="number"] {
-  width: 100%;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background: #fff;
-  color: var(--text-main);
-}
+@page { size: landscape; margin: 10mm; }
 
 @media print {
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { background: #fff; padding: 0; }
+  nav, .no-print { display: none !important; }
+  .wrap { margin: 0; max-width: 100%; padding: 0; }
+  #cert-box { box-shadow: none; margin-top: 0; }
 }
