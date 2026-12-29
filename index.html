@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Munawara | Holiday & WFH Portal</title>
+  <link rel="icon" href="logo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
@@ -17,9 +18,9 @@
     <div class="arial-round nav-sub" id="navSub">Senior Secondary CBSE School | Pudukkottai</div>
   </div>
   <div class="nav-tabs">
-    <button class="nav-btn active" onclick="tab('student', this)">Student Portal</button>
-    <button class="nav-btn" onclick="tab('teacher', this)">Teacher Dashboard</button>
-    <button class="nav-btn" onclick="tab('brand', this)">School Branding</button>
+    <button type="button" class="nav-btn active" onclick="tab('student', this)">Student Portal</button>
+    <button type="button" class="nav-btn" onclick="tab('teacher', this)">Teacher Dashboard</button>
+    <button type="button" class="nav-btn" onclick="tab('brand', this)">School Branding</button>
   </div>
 </nav>
 
@@ -49,10 +50,10 @@
           </div>
         </div>
         <div class="fg">
-          <label>Upload File (PDF, Image, Word — max 5 MB) *</label>
-          <label class="drop" for="sFile">
-            <span>Click to select your completed worksheet</span>
-            <input type="file" id="sFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required />
+          <label for="sFile">Upload File (PDF, Image, Word — max 5 MB) *</label>
+          <label class="drop" id="dropZone" for="sFile">
+            <span>Click or drag to select your completed worksheet</span>
+            <input type="file" id="sFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp" required />
             <div id="fLabel" class="file-status">No file selected</div>
           </label>
         </div>
@@ -104,8 +105,8 @@
         </div>
       </div>
       <div class="no-print cert-actions">
-        <button class="btn" onclick="window.print()">Print / Save Certificate as PDF</button>
-        <button class="btn btn-sec" onclick="document.getElementById('cert-box').style.display='none'">Close</button>
+        <button type="button" class="btn" onclick="window.print()">Print / Save Certificate as PDF</button>
+        <button type="button" class="btn btn-sec" onclick="document.getElementById('cert-box').style.display='none'">Close</button>
       </div>
     </div>
   </div>
